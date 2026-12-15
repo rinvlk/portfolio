@@ -1,0 +1,11 @@
+.claude/
+.DS_Store
+# drafts and unused assets
+variants/
+type-variants/
+desk-variants/
+heart-mark.png
+logo.png
+grain.png
+velvet-black.jpg
+velvet-red.jpg
