@@ -1,0 +1,46 @@
+{
+  "name": "julia-kupina-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "serve .output/public --listen 5191",
+    "lint": "eslint .",
+    "typecheck": "nuxt typecheck",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:e2e": "playwright test --grep-invert @visual",
+    "test:visual": "sh scripts/visual.sh",
+    "postinstall": "nuxt prepare",
+    "check": "npm run lint && npm run typecheck && npm test && npm run generate && npm run test:e2e && npm run test:visual",
+    "og-images": "node scripts/og-images.ts"
+  },
+  "dependencies": {
+    "@nuxtjs/i18n": "^10.7.0",
+    "@nuxtjs/seo": "^6.1.0",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
+    "@nuxt/test-utils": "^4.4.0",
+    "@playwright/test": "1.65.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vue/test-utils": "^2.4.6",
+    "eslint": "^10.0.0",
+    "happy-dom": "^20.0.11",
+    "prettier": "^3.10.1",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "serve": "^14.2.8",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}
