@@ -372,6 +372,10 @@ test.describe('visitor with an English browser', () => {
       'href',
       'mailto:kupinajulia07@gmail.com',
     )
+    await expect(page.getByRole('link', { name: 'Gennadiy Tretyakov' })).toHaveAttribute(
+      'href',
+      'https://gennadiy-tretyakov.com/',
+    )
     for (const link of await page.locator('a[href^="https://"]').all())
       await expect(link).toHaveAttribute('target', '_blank')
     await expect(page.locator('a[target="_blank"]:not([href^="https://"])')).toHaveCount(0)

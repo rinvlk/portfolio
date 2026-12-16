@@ -118,7 +118,11 @@ const ru: typeof en = {
     },
   },
   contact: { titleStart: 'Давай', titleAccent: 'сделаем', dark: 'дерзко', soft: 'нежно', email: 'Почта' },
-  footer: { services: 'Сертификаты · полиграфия · сайты' },
+  footer: {
+    services: 'Сертификаты · полиграфия · сайты',
+    credit: 'Разработка — {developer}',
+    developer: 'Геннадий Третьяков',
+  },
   error: { notFound: 'Такой страницы нет', generic: 'Что-то пошло не так', home: 'На главную' },
 }
 

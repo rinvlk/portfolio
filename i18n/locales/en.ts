@@ -109,6 +109,10 @@ export default {
     },
   },
   contact: { titleStart: 'Let’s make it', titleAccent: 'together', dark: 'daring', soft: 'tender', email: 'Email' },
-  footer: { services: 'Certificates · print · websites' },
+  footer: {
+    services: 'Certificates · print · websites',
+    credit: 'Development — {developer}',
+    developer: 'Gennadiy Tretyakov',
+  },
   error: { notFound: 'This page does not exist', generic: 'Something went wrong', home: 'Go to the home page' },
 }

@@ -118,7 +118,7 @@ const sr: typeof en = {
     },
   },
   contact: { titleStart: 'Hajde da', titleAccent: 'uradimo', dark: 'drsko', soft: 'nežno', email: 'Imejl' },
-  footer: { services: 'Vaučeri · štampa · sajtovi' },
+  footer: { services: 'Vaučeri · štampa · sajtovi', credit: 'Razvoj — {developer}', developer: 'Genadij Tretjakov' },
   error: { notFound: 'Ova stranica ne postoji', generic: 'Nešto nije u redu', home: 'Na početnu' },
 }
 
