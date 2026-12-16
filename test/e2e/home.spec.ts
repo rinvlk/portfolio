@@ -201,11 +201,12 @@ test.describe('visitor with an English browser', () => {
         const { a, b } = new DOMMatrix(getComputedStyle(element).transform)
         return (Math.atan2(b, a) * 180) / Math.PI
       }
-      const record = { angles: [] as number[], isOn: true }
+      // Headless WebKit on Linux paints rarely, so the angle is also read after every pointer step
+      const record = { angles: [] as number[], isOn: true, read: () => record.isOn && record.angles.push(angleOf()) }
       ;(window as unknown as { record: typeof record }).record = record
       const read = () => {
         if (!record.isOn) return
-        record.angles.push(angleOf())
+        record.read()
         requestAnimationFrame(read)
       }
       const rest = angleOf()
@@ -226,6 +227,7 @@ test.describe('visitor with an English browser', () => {
       x -= step
       await page.mouse.move(x, y)
       await page.waitForTimeout(16)
+      await page.evaluate(() => (window as unknown as { record: { read: () => void } }).record.read())
     }
     const slowAngles = await recorded()
     const jumps = slowAngles.slice(1).map((angle, index) => Math.abs(angle - slowAngles[index]!))
