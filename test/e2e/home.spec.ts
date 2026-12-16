@@ -103,9 +103,11 @@ test.describe('visitor with an English browser', () => {
     await waitForHydration(page)
     const html = page.locator('html')
     await expect(html).not.toHaveAttribute('data-mood')
+    await expect(html).toHaveCSS('scrollbar-color', 'rgb(110, 11, 29) rgb(5, 4, 4)')
 
     await page.getByRole('button', { name: '♡ Tender version' }).click()
     await expect(html).toHaveAttribute('data-mood', 'soft')
+    await expect(html).toHaveCSS('scrollbar-color', 'rgb(184, 96, 111) rgb(243, 230, 224)')
     await expect(page.getByRole('button', { name: '✝ Daring version' })).toHaveAttribute('aria-pressed', 'true')
 
     await page.route('**/_nuxt/*.js', (route) => route.abort())

@@ -85,6 +85,8 @@
 
   html {
     scroll-behavior: smooth;
+    scrollbar-color: var(--color-bord) var(--color-grout);
+    scrollbar-width: thin;
   }
 
   body {
