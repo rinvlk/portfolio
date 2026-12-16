@@ -83,7 +83,10 @@ test.describe('visitor with an English browser', () => {
         await page.goto(path)
         await page.evaluate(() => document.fonts.ready)
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
-        const logo = (await page.getByText('JULIA KUPINA', { exact: true }).boundingBox())!
+        const logo = (await page
+          .getByRole('link', { name: 'JULIA KUPINA' })
+          .getByText('JULIA KUPINA', { exact: true })
+          .boundingBox())!
         const corner = (await (
           width < 768
             ? page.getByRole('button', { name: /^(Menu|Меню|Meni)$/ })
@@ -268,6 +271,11 @@ test.describe('visitor with an English browser', () => {
     await expect(menu).toBeHidden()
     await expect(page).toHaveURL(/#about$/)
     await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden')
+
+    await menuButton.click()
+    await menu.getByRole('link', { name: 'JULIA KUPINA' }).click()
+    await expect(menu).toBeHidden()
+    await expect(page).toHaveURL(/#top$/)
 
     await menuButton.click()
     await menu.getByRole('link', { name: 'English' }).click()

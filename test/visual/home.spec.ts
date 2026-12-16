@@ -64,6 +64,16 @@ test.describe('looks like the approved design @visual', () => {
     }
   })
 
+  test('with the phone menu open', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'the menu button shows only on narrow screens')
+    for (const mood of ['dark', 'soft'] as const) {
+      await openHome(page, mood)
+      await page.getByRole('button', { name: 'Меню' }).click()
+      await expect(page.getByRole('dialog', { name: 'Разделы страницы' })).toBeVisible()
+      await expect(page).toHaveScreenshot(`menu-${mood}-device.png`)
+    }
+  })
+
   test('in English and Serbian', async ({ page, isMobile }) => {
     for (const width of widthsFor(isMobile)) {
       if (width) await page.setViewportSize({ width, height: 900 })

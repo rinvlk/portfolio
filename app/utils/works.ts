@@ -6,7 +6,7 @@ export const WORKS: TWork[] = [
     brand: 'ksuqkq',
     front: '/images/works/ksuqkq-front.jpg',
     back: '/images/works/ksuqkq-back.jpg',
-    aspectRatio: 882 / 415,
+    aspectRatio: 1092 / 514,
     mood: 'dark',
     desktop: { x: 7, y: 28 },
     mobile: { x: 3, y: 12 },

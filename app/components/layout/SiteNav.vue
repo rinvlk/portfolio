@@ -56,10 +56,12 @@ watch(
     popover
     role="dialog"
     :aria-label="t('nav.label')"
-    class="bg-bg text-ink m-0 h-full max-h-none w-full max-w-none flex-col border-0 p-0 open:flex md:hidden"
+    class="site-menu bg-bg text-ink m-0 h-full max-h-none w-full max-w-none flex-col overflow-hidden border-0 p-0 open:flex md:hidden"
     @toggle="focusFirstLink"
   >
-    <div class="px-page box-content flex h-[clamp(44px,3.9vw,58px)] items-center justify-end py-4">
+    <UiTileWall :seed="11" :count="60" />
+    <div class="px-page relative z-2 box-content flex h-[clamp(44px,3.9vw,58px)] items-center justify-end py-4">
+      <LayoutSiteLogo @click="menu?.hidePopover()" />
       <button
         type="button"
         popovertarget="site-menu"
@@ -69,7 +71,10 @@ watch(
         {{ t('nav.close') }} <span aria-hidden="true" class="text-[24px] leading-none font-normal">×</span>
       </button>
     </div>
-    <nav :aria-label="t('nav.label')" class="px-page flex flex-1 flex-col justify-center gap-6 pb-24">
+    <nav
+      :aria-label="t('nav.label')"
+      class="px-page relative z-2 flex flex-1 flex-col justify-end gap-6 pb-[clamp(56px,12svh,120px)]"
+    >
       <a
         v-for="section in SECTIONS"
         ref="menuLinks"

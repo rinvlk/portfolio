@@ -189,6 +189,29 @@
     }
   }
 
+  .site-menu::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(180deg, rgba(8, 7, 7, 0.9), rgba(8, 7, 7, 0.55) 120px),
+      linear-gradient(90deg, rgba(8, 7, 7, 0.92) 0%, rgba(8, 7, 7, 0.75) 65%, rgba(8, 7, 7, 0.5) 100%);
+  }
+
+  html[data-mood='soft'] .site-menu {
+    background: #fbf6f2 url('/images/textures/lace.jpg') 72% center / cover no-repeat;
+  }
+
+  html[data-mood='soft'] .site-menu::before {
+    background: linear-gradient(
+      90deg,
+      rgba(251, 246, 242, 0.95) 0%,
+      rgba(251, 246, 242, 0.8) 60%,
+      rgba(251, 246, 242, 0.45)
+    );
+  }
+
   .pill-button {
     display: inline-flex;
     align-items: center;
