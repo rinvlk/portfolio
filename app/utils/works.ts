@@ -1,0 +1,48 @@
+import type { TWork } from '~/types/work'
+
+export const WORKS: TWork[] = [
+  {
+    id: 'ksuqkq',
+    brand: 'ksuqkq',
+    front: '/images/works/ksuqkq-front.jpg',
+    back: '/images/works/ksuqkq-back.jpg',
+    aspectRatio: 882 / 415,
+    mood: 'dark',
+    desktop: { x: 7, y: 28 },
+    mobile: { x: 3, y: 12 },
+    rotation: -6,
+  },
+  {
+    id: 'mujoGift',
+    brand: 'mujo.tatt',
+    front: '/images/works/mujo-a-front.jpg',
+    back: '/images/works/mujo-a-back.jpg',
+    aspectRatio: 1680 / 792,
+    mood: 'soft',
+    desktop: { x: 9, y: 24 },
+    mobile: { x: 3, y: 12 },
+    rotation: -5,
+  },
+  {
+    id: 'blueSun',
+    brand: 'blue_sun.tattoo',
+    front: '/images/works/bluesun-front.jpg',
+    back: '/images/works/bluesun-back.jpg',
+    aspectRatio: 210 / 148,
+    mood: 'dark',
+    desktop: { x: 55, y: 34 },
+    mobile: { x: 40, y: 44 },
+    rotation: 5,
+  },
+  {
+    id: 'mujoTarot',
+    brand: 'mujo.tatt',
+    front: '/images/works/mujo-e-front.jpg',
+    back: '/images/works/mujo-e-back.jpg',
+    aspectRatio: 4 / 7,
+    mood: 'soft',
+    desktop: { x: 60, y: 8 },
+    mobile: { x: 34, y: 40 },
+    rotation: 4,
+  },
+]
