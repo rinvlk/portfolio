@@ -329,6 +329,7 @@ test.describe('visitor with an English browser', () => {
       const [docked, slot] = [(await button.boundingBox())!, (await dock.boundingBox())!]
       expect(Math.abs(docked.x - slot.x) + Math.abs(docked.y - slot.y)).toBeLessThan(1)
     }).toPass()
+    await expect.poll(() => button.evaluate((element) => element.getAnimations().length)).toBe(0)
     await button.click()
     await expect(page.locator('html')).not.toHaveAttribute('data-mood')
     await page.mouse.move(0, 0)
@@ -349,14 +350,38 @@ test.describe('visitor with an English browser', () => {
     expect(await distanceToBottom()).toBeGreaterThan(15)
   })
 
+  test('shows a dark focus ring on the works in the tender mood', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('jk-mood', 'soft'))
+    await page.goto('/')
+    await waitForHydration(page)
+    const work = page.getByRole('button', { name: 'mujo.tatt: open large' }).first()
+    const turnButton = page.getByRole('dialog').getByRole('button', { name: 'Turn over' })
+
+    await work.press('Enter')
+    await expect(turnButton).toBeFocused()
+    await expect(turnButton).toHaveCSS('outline-color', 'rgb(109, 38, 56)')
+    await page.keyboard.press('Escape')
+    await expect(work).toBeFocused()
+    await expect(work).toHaveCSS('outline-color', 'rgb(109, 38, 56)')
+  })
+
   test('turns the introduction certificate with a click and the keyboard', async ({ page }) => {
     await page.goto('/')
     await waitForHydration(page)
     const certificate = page.getByRole('button', { name: 'Introduction certificate: turn over' })
     const isTurned = () => certificate.evaluate((element) => element.classList.contains('is-turned'))
 
+    const canFocusLink = () =>
+      certificate.evaluate((element) => {
+        const target = [...element.querySelectorAll('a')].find((item) => item.checkVisibility())!
+        target.focus()
+        return document.activeElement === target
+      })
+
+    expect(await canFocusLink()).toBe(false)
     await certificate.click()
     await expect.poll(isTurned).toBe(true)
+    expect(await canFocusLink()).toBe(true)
     await certificate.press(' ')
     await expect.poll(isTurned).toBe(false)
     await certificate.press('Enter')
