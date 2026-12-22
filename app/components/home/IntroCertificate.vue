@@ -51,7 +51,7 @@ const turn = (event: Event) => {
           </div>
         </div>
       </div>
-      <div class="flip-face back">
+      <div class="flip-face back" :inert="!isTurned">
         <div v-for="side in SIDES" :key="side.mood" class="intro-card" :class="side.mood">
           <img class="art" :src="side.back" alt="" />
           <div class="intro-back">

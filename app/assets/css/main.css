@@ -14,6 +14,7 @@
   --color-line: #2a2223;
   --color-bord: #6e0b1d;
   --color-bord2: #9c1329;
+  --color-bord3: #e0344f;
   --color-grout: #050404;
   --color-lead: #d7d0c9;
   --color-logo: #e4e2e2;
@@ -74,6 +75,7 @@
     --color-line: #ecd9d5;
     --color-bord: #b8606f;
     --color-bord2: #9c4458;
+    --color-bord3: #9c4458;
     --color-grout: #f3e6e0;
     --color-lead: #6e535a;
     --color-logo: #4a1f29;
@@ -402,6 +404,10 @@
     border-radius: 12px;
   }
 
+  html[data-mood='soft'] .work-card:focus-visible {
+    outline-color: #6d2638;
+  }
+
   .work-card .work-image {
     box-shadow: 0 30px 60px -18px rgba(0, 0, 0, 0.95);
   }
@@ -542,6 +548,10 @@
   .viewer-button:focus-visible {
     outline: 3px solid #fff;
     outline-offset: 3px;
+  }
+
+  html[data-mood='soft'] .viewer-button:focus-visible {
+    outline-color: #6d2638;
   }
 
   .viewer-button.close {
