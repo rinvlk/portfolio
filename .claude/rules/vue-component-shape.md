@@ -8,7 +8,8 @@ paths:
 
 1. `<script setup lang="ts">` → `<template>` → `<style scoped>`. Один компонент на файл.
 2. Props: `const { id, title } = defineProps<{ … }>()`, тип инлайн. Тип выносим в `app/types` при переиспользовании.
-3. Порядок в script: импорты → константы → props → emits → composables → `ref` → `computed` → методы → хуки жизненного цикла.
+3. Функции — только стрелочные: `const save = () => {}`.
+   Порядок в script: импорты → константы → props → `defineModel` → emits → composables → `ref` → `computed` → методы → хуки жизненного цикла.
    Между этими блоками пустая строка, внутри блока строки идут подряд.
 4. Производное значение — `computed`, не `watch`. `watch` только для побочного эффекта.
 5. Имена обработчиков — глаголы: `selectGroup`, без `on` и `handle`. Одна строка пишется прямо в template.
